@@ -1,0 +1,69 @@
+name: 🐛 Error
+description: Algo no funciona como dice la documentación
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportarlo. **No pegues un informe con datos reales sin revisarlo**:
+        contiene versión del kernel, arquitectura y métricas del equipo.
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué ocurre
+      description: Qué esperabas y qué pasó en su lugar.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducir
+    attributes:
+      label: Cómo reproducirlo
+      description: El comando exacto y los pasos.
+      placeholder: |
+        1. rootcause-linux-inspector status --no-store
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      description: Salida de `rootcause-linux-inspector --version`
+      placeholder: rootcause-linux-inspector 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Distribución, arquitectura y Python
+      placeholder: Ubuntu 24.04 · x86_64 · Python 3.12.3
+    validations:
+      required: true
+  - type: dropdown
+    id: alcance
+    attributes:
+      label: Entorno de ejecución
+      options:
+        - Equipo físico
+        - Máquina virtual
+        - Contenedor
+        - ChromeOS / Crostini
+        - WSL
+        - No lo sé
+    validations:
+      required: true
+  - type: textarea
+    id: salida
+    attributes:
+      label: Salida o error
+      description: Pega el mensaje de error, o el bloque `coverage` si el problema es de cobertura.
+      render: text
+  - type: checkboxes
+    id: comprobaciones
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: He revisado `docs/CAPABILITIES.md` y esto no es un límite documentado a propósito.
+          required: true
+        - label: No he incluido credenciales ni datos privados.
+          required: true

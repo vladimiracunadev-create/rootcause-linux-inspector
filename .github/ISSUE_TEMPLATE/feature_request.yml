@@ -1,0 +1,52 @@
+name: 💡 Propuesta
+description: Una superficie, regla u opción nueva
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrirla, dos lecturas rápidas: `docs/CAPABILITIES.md` (puede estar
+        fuera de alcance a propósito) y `docs/ROADMAP.md` (puede estar ya priorizada).
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve
+      description: La pregunta operativa que hoy no se puede responder.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: Qué comando, opción, métrica o regla añadirías.
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente del dato
+      description: De dónde saldría el dato en el sistema.
+      placeholder: /proc/pressure/cpu
+    validations:
+      required: true
+  - type: dropdown
+    id: privilegios
+    attributes:
+      label: ¿Requiere privilegios?
+      options:
+        - 'No: se lee como usuario normal'
+        - 'Sí: requiere root o un grupo adicional'
+        - No lo sé
+    validations:
+      required: true
+  - type: checkboxes
+    id: lineas-rojas
+    attributes:
+      label: Líneas rojas del proyecto
+      options:
+        - label: No implica telemetría, red ni comprobación de actualizaciones.
+          required: true
+        - label: No implica dependencias de terceros en tiempo de ejecución.
+          required: true
+        - label: No implica leer nombres ni argumentos de procesos.
+          required: true

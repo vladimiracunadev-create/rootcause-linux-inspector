@@ -1,0 +1,224 @@
+.TH ROOTCAUSE-LINUX-INSPECTOR 1 "2026-12-07" "rootcause-linux-inspector 0.1.0" "Comandos de usuario"
+.SH NOMBRE
+rootcause-linux-inspector \- sensor forense local de recursos para estaciones Linux
+.SH SINOPSIS
+.B rootcause-linux-inspector
+.RI [ comando ]
+.RI [ opciones ]
+.br
+.B rootcause-linux-inspector status
+.RB [ \-\-json ]
+.RB [ \-\-no\-store ]
+.RB [ \-w
+.IR PCT ]
+.RB [ \-c
+.IR PCT ]
+.RB [ \-\-exit\-code ]
+.br
+.B rootcause-linux-inspector export \-o
+.I ARCHIVO
+.br
+.B rootcause-linux-inspector history
+.RB [ \-n
+.IR N ]
+.RB [ \-\-clear ]
+.br
+.B rootcause-linux-inspector rules
+.br
+.B rootcause-linux-inspector coverage
+.br
+.B rootcause-linux-inspector gui
+.SH DESCRIPCIÓN
+.B rootcause-linux-inspector
+toma una muestra puntual de la presión de recursos del entorno Linux visible
+—CPU, memoria, sistema de archivos raíz, recuento de procesos visibles y
+contadores de red acumulados— la evalúa contra umbrales configurables y emite
+un informe con veredicto, hallazgos y
+.I cobertura declarada:
+la lista explícita de las superficies que pudo inspeccionar y las que no.
+.PP
+Opera en solo lectura. No abre conexiones de red, no solicita privilegios, no
+lee los argumentos de los procesos y no modifica el equipo. No es un antivirus
+ni un escáner de vulnerabilidades: un veredicto
+.B normal
+describe únicamente las reglas evaluadas y nunca certifica seguridad.
+.SH COMANDOS
+.TP
+.B status
+Captura el estado actual y lo muestra. Es el comando habitual.
+.TP
+.B export
+Captura y escribe la evidencia JSON en un archivo nuevo. Falla si el archivo ya
+existe, para no pisar evidencia previa.
+.TP
+.B history
+Lista las capturas guardadas en el historial local (hasta 100).
+.TP
+.B rules
+Lista las reglas de detección publicadas por este binario, con la pregunta
+operativa que responde cada una.
+.TP
+.B coverage
+Muestra qué superficies se inspeccionan y cuáles quedan fuera de alcance.
+.TP
+.B gui
+Abre la interfaz gráfica local. Requiere Tk. Es el comando por omisión cuando
+no se indica ninguno.
+.SH OPCIONES
+.TP
+.BR \-h ", " \-\-help
+Muestra la ayuda y termina.
+.TP
+.BR \-V ", " \-\-version
+Muestra la versión y termina.
+.TP
+.BR \-f ", " \-\-format " " \fItext\fR|\fIjson\fR
+Formato de salida. Por omisión
+.IR text .
+.TP
+.B \-\-json
+Atajo de
+.BR "\-\-format json" .
+.TP
+.B \-\-color \fIauto\fR|\fIalways\fR|\fInever\fR
+Color en la salida de texto. Por omisión
+.IR auto :
+solo si la salida es un terminal. Respeta la variable
+.BR NO_COLOR .
+.TP
+.BR \-q ", " \-\-quiet
+No escribe en la salida estándar; solo devuelve el código de salida.
+.TP
+.BR \-o ", " \-\-output " " \fIARCHIVO\fR
+Escribe la evidencia JSON en
+.IR ARCHIVO .
+Obligatoria en
+.BR export .
+.TP
+.B \-\-no\-store
+No guarda la captura en el historial local.
+.TP
+.B \-\-sample\-ms \fIMS\fR
+Ventana de muestreo de CPU, entre 50 y 5000 ms. Por omisión 200.
+.TP
+.BR \-w ", " \-\-warning " " \fIPCT\fR
+Umbral de advertencia, solo para esta captura.
+.TP
+.BR \-c ", " \-\-critical " " \fIPCT\fR
+Umbral crítico, solo para esta captura. Debe cumplirse
+1 \(<= advertencia < crítico \(<= 100.
+.TP
+.B \-\-exit\-code
+Devuelve el veredicto como código de salida, para cron, Nagios o un chequeo de
+integración continua.
+.TP
+.BR \-n ", " \-\-limit " " \fIN\fR
+En
+.BR history ,
+muestra solo las
+.I N
+capturas más recientes.
+.TP
+.B \-\-clear
+En
+.BR history ,
+borra el historial local. Es un borrado lógico: no garantiza la eliminación
+forense de los bloques en disco.
+.SH CÓDIGOS DE SALIDA
+Sin
+.B \-\-exit\-code
+solo se usan
+.BR 0 ,
+.B 1
+y
+.B 2
+(este último para un error de uso de los argumentos).
+.TP
+.B 0
+Ejecución correcta, o veredicto
+.B normal
+con
+.BR \-\-exit\-code .
+.TP
+.B 1
+Error de ejecución, o veredicto
+.B warning
+con
+.BR \-\-exit\-code .
+.TP
+.B 2
+Veredicto
+.B critical
+con
+.BR \-\-exit\-code .
+.TP
+.B 3
+Veredicto
+.B unknown
+con
+.BR \-\-exit\-code :
+ninguna regla pudo evaluarse.
+.SH ARCHIVOS
+.TP
+.I $XDG_STATE_HOME/rootcause-linux-inspector/history.sqlite3
+Historial local y umbrales persistentes. Si
+.B XDG_STATE_HOME
+no está definida se usa
+.IR ~/.local/state/rootcause-linux-inspector/ .
+El directorio se crea con permisos 0700 y la base con 0600.
+.SH VARIABLES DE ENTORNO
+.TP
+.B XDG_STATE_HOME
+Raíz del estado local del usuario.
+.TP
+.B NO_COLOR
+Si está definida, desactiva el color en la salida de texto.
+.SH EJEMPLOS
+Captura legible en el terminal:
+.PP
+.RS
+.B rootcause\-linux\-inspector status
+.RE
+.PP
+Captura como objeto JSON, sin tocar el historial:
+.PP
+.RS
+.B rootcause\-linux\-inspector status \-\-json \-\-no\-store
+.RE
+.PP
+Chequeo para cron con umbrales propios:
+.PP
+.RS
+.B rootcause\-linux\-inspector status \-w 70 \-c 90 \-\-quiet \-\-exit\-code
+.RE
+.PP
+Evidencia fechada que no sobrescribe la anterior:
+.PP
+.RS
+.B rootcause\-linux\-inspector export \-o "evidencia-$(date \-u +%Y%m%dT%H%M%SZ).json"
+.RE
+.SH LÍMITES
+La CPU es una muestra puntual, no un promedio sostenido. El disco se refiere
+exclusivamente al sistema de archivos raíz. Los contadores de red son
+acumulativos y no describen conexiones ni tráfico por aplicación. En
+contenedores y máquinas virtuales
+.I /proc
+puede reflejar el anfitrión y no las cuotas efectivas: el informe lo declara en
+.BR coverage .
+No se inspeccionan kernel, persistencia, integridad de archivos ni registros
+protegidos en esta versión.
+.SH VÉASE TAMBIÉN
+.BR proc (5),
+.BR top (1),
+.BR htop (1),
+.BR glances (1),
+.BR inxi (1),
+.BR journalctl (1)
+.SH ERRORES
+Informes y avisos de seguridad:
+.UR https://github.com/vladimiracunadev\-create/rootcause\-linux\-inspector
+.UE
+.SH AUTOR
+Vladimir Acuña Valdebenito.
+.SH COPYRIGHT
+Licencia Apache-2.0. Sin garantía.

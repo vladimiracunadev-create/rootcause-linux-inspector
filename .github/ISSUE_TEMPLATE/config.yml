@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Vulnerabilidad de seguridad
+    url: https://github.com/vladimiracunadev-create/rootcause-linux-inspector/security/advisories/new
+    about: No abras una issue pública. Repórtalo de forma privada por Security Advisories.
+  - name: 📘 Manual de usuario
+    url: https://github.com/vladimiracunadev-create/rootcause-linux-inspector/blob/main/docs/MANUAL_USUARIO.md
+    about: Qué significa cada métrica, cada veredicto y la cobertura declarada.
+  - name: 🛡️ Qué hace y qué no hace
+    url: https://github.com/vladimiracunadev-create/rootcause-linux-inspector/blob/main/docs/CAPABILITIES.md
+    about: Antes de pedir una superficie nueva, revisa si está fuera de alcance a propósito.

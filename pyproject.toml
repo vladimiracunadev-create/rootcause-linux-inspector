@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rootcause-linux-inspector"
+description = "Sensor forense local de recursos para estaciones Linux: captura explícita, cobertura declarada y evidencia JSON. Sin red, sin privilegios y sin dependencias."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Vladimir Acuña Valdebenito" }]
+keywords = ["linux", "diagnostics", "forensics", "system-monitor", "observability", "security", "cli", "tui"]
+dependencies = []
+dynamic = ["version"]
+
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Environment :: X11 Applications",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Information Technology",
+  "Natural Language :: Spanish",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Monitoring",
+  "Topic :: System :: Systems Administration",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/vladimiracunadev-create/rootcause-linux-inspector"
+Documentation = "https://github.com/vladimiracunadev-create/rootcause-linux-inspector/tree/main/docs"
+Changelog = "https://github.com/vladimiracunadev-create/rootcause-linux-inspector/blob/main/CHANGELOG.md"
+Issues = "https://github.com/vladimiracunadev-create/rootcause-linux-inspector/issues"
+
+[project.scripts]
+rootcause-linux-inspector = "rootcause.cli:main"
+
+[tool.setuptools]
+packages = ["rootcause"]
+
+[tool.setuptools.dynamic]
+version = { attr = "rootcause.__version__" }
