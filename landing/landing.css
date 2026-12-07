@@ -56,6 +56,10 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+.linea {
+  display: block;
+}
+
 h2 {
   margin: 0 0 16px;
   font-size: clamp(1.3rem, 2.4vw, 1.7rem);
