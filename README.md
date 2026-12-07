@@ -26,7 +26,8 @@
 [![Estado](https://img.shields.io/badge/estado-alfa%20%C2%B7%20validaci%C3%B3n%20f%C3%ADsica%20pendiente-orange.svg)](docs/VALIDACION.md)
 [![Release](https://img.shields.io/badge/release-v0.1.0%20prerelease-blue.svg)](https://github.com/vladimiracunadev-create/rootcause-linux-inspector/releases/tag/v0.1.0)
 
-⬇️ **[Descargar v0.1.0 →](https://github.com/vladimiracunadev-create/rootcause-linux-inspector/releases/tag/v0.1.0)** (prerelease · ZIP, wheel y sdist con SHA-256)
+🌐 **[Página del producto →](https://vladimiracunadev-create.github.io/rootcause-linux-inspector/)**
+· ⬇️ **[Descargar v0.1.0 →](https://github.com/vladimiracunadev-create/rootcause-linux-inspector/releases/tag/v0.1.0)** (prerelease · ZIP, wheel y sdist con SHA-256)
 
 📘 **[Manual de usuario →](docs/MANUAL_USUARIO.md)**
 · 🖥️ **[Referencia de la CLI →](docs/CLI.md)**

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>RootCause Linux Inspector · Diagnóstico con cobertura declarada</title>
+    <meta name="description" content="Sensor de diagnóstico para estaciones Linux que no solo publica lo que midió: publica lo que no pudo mirar. Captura puntual, evidencia JSON con contrato versionado, sin red, sin privilegios y sin dependencias.">
+    <link rel="icon" href="rootcause.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="landing.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="brand">
+          <img src="rootcause.svg" alt="" width="46" height="46">
+          <span>RootCause <strong>Linux Inspector</strong></span>
+        </div>
+
+        <h1>«Todo normal» no dice nada<br>si no sabes qué se miró.</h1>
+        <p class="lede">
+          Cualquier herramienta de diagnóstico publica lo que midió. Esta publica además
+          <strong>lo que no pudo mirar, y por qué</strong>. Toma una muestra puntual de la
+          presión de recursos de tu estación Linux, la contrasta con tus umbrales y entrega
+          un informe con veredicto, hallazgos y una lista explícita de superficies
+          inspeccionadas y no inspeccionadas. Cuando no vio lo suficiente para opinar, lo
+          dice: el veredicto es <code>unknown</code> y <strong>nunca se degrada a
+          «normal»</strong>.
+        </p>
+
+        <div class="actions">
+          <a class="button primary" href="https://github.com/vladimiracunadev-create/rootcause-linux-inspector">
+            Ver el repositorio
+          </a>
+          <a class="button" href="https://github.com/vladimiracunadev-create/rootcause-linux-inspector/releases/tag/v0.1.0">
+            Descargar v0.1.0 (prerelease)
+          </a>
+        </div>
+
+        <ul class="chips">
+          <li>Python estándar + Tk · sin pip, sin toolchain</li>
+          <li>3 reglas publicadas por el propio programa</li>
+          <li>Cobertura declarada en cada captura</li>
+          <li>Sin red · sin privilegios · sin dependencias</li>
+          <li>Alfa · validación en equipos físicos pendiente</li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap">
+        <h2>Qué observa, exactamente</h2>
+        <div class="grid">
+          <article>
+            <h3>CPU</h3>
+            <p>
+              Uso en una ventana de muestreo de 200&nbsp;ms, configurable con
+              <code>--sample-ms</code>, leído de <code>/proc/stat</code>. Es una muestra
+              puntual, no un promedio sostenido, y la página lo dice igual que el informe.
+            </p>
+          </article>
+          <article>
+            <h3>Memoria</h3>
+            <p>
+              Total, disponible y porcentaje usado según <code>MemAvailable</code>. No
+              contabiliza swap, así que no se presenta como la historia completa de la
+              memoria.
+            </p>
+          </article>
+          <article>
+            <h3>Almacenamiento</h3>
+            <p>
+              Uso del sistema de archivos <strong>raíz</strong>, nada más. Si
+              <code>/home</code> o <code>/var</code> están en otra partición, el informe no
+              finge haberlas visto.
+            </p>
+          </article>
+          <article>
+            <h3>Procesos</h3>
+            <p>
+              Solo el <strong>recuento</strong> de procesos visibles. No se leen nombres ni
+              argumentos de línea de comandos, porque ahí viven las contraseñas y los tokens
+              pasados por error.
+            </p>
+          </article>
+          <article>
+            <h3>Red</h3>
+            <p>
+              Contadores acumulados de entrada y salida, excluyendo <code>lo</code>. No son
+              conexiones, ni tráfico por aplicación, ni velocidad: son contadores, y se
+              nombran como tales.
+            </p>
+          </article>
+          <article>
+            <h3>Alcance del entorno</h3>
+            <p>
+              Indicio de contenedor o de Crostini. Dentro de un contenedor,
+              <code>/proc</code> puede reflejar el anfitrión y no tus cuotas: el informe lo
+              declara en vez de dar la cifra por buena.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap band">
+        <h2>Y lo que no observa</h2>
+        <p class="lede">
+          Esta edición <strong>no</strong> inspecciona kernel ni módulos, persistencia,
+          integridad de archivos, firmas de binarios, registros protegidos, conexiones por
+          proceso, SELinux/AppArmor ni parches pendientes. Por eso toda captura sale con
+          <code>assessment: partial</code> y seguirá saliendo así mientras queden superficies
+          fuera. No es un antivirus, no es un EDR y no es un escáner de vulnerabilidades:
+          <strong>un veredicto «normal» describe las reglas evaluadas y nada más</strong>.
+        </p>
+        <p class="lede">
+          Si lo que necesitas es mirar el equipo en vivo y por proceso, <code>btop</code> y
+          <code>glances</code> son mejores en eso y no pretendemos competir. Esto aporta
+          otra cosa: una captura reproducible, con sus límites por escrito, que puedes
+          adjuntar a un ticket.
+        </p>
+      </section>
+
+      <section class="wrap">
+        <h2>Empezar</h2>
+        <pre><code># sin instalar nada, desde el repositorio o el ZIP del release
+python3 -m rootcause status
+
+# como comando del sistema
+pipx install rootcause_linux_inspector-0.1.0-py3-none-any.whl
+rootcause-linux-inspector status
+
+# para cron: el veredicto como código de salida (0/1/2/3)
+rootcause-linux-inspector status --quiet --exit-code -w 85 -c 95
+
+# evidencia fechada que no pisa la anterior
+rootcause-linux-inspector export -o "evidencia-$(date -u +%Y%m%dT%H%M%SZ).json"</code></pre>
+        <p>
+          Requisitos: Linux con <code>/proc</code> y Python&nbsp;3.10 o superior. Tk solo si
+          quieres la interfaz gráfica; la línea de comandos no lo necesita. El historial y
+          los umbrales quedan en un único directorio con permisos <code>0700</code>, y la
+          exportación se crea en modo exclusivo: <strong>si el archivo existe, falla</strong>.
+        </p>
+      </section>
+
+      <section class="wrap band">
+        <h2>Diagnóstico primero. Intervención después.</h2>
+        <p class="lede">
+          Un hallazgo dice <strong>dónde mirar</strong>, no qué es. Un
+          <code>cpu-pressure</code> crítico es compatible con una compilación, una copia de
+          seguridad, un bucle mal escrito o un minero de criptomonedas; el sensor no
+          distingue entre esos casos y no finge distinguirlos. No borra nada, no bloquea
+          nada, no modifica el equipo y no pide <code>sudo</code> en ningún momento.
+        </p>
+      </section>
+
+      <section class="wrap">
+        <h2>La familia RootCause</h2>
+        <p class="lede">
+          Las ediciones comparten el contrato de evidencia y la organización de la interfaz,
+          <strong>no el código ni la cobertura</strong>: cada una responde preguntas
+          distintas y tiene su propio alcance.
+        </p>
+        <ul class="family">
+          <li><a href="https://github.com/vladimiracunadev-create/rootcause-windows-inspector">Windows Inspector</a> · autoarranque, servicios y captura ETW/WPR</li>
+          <li><a href="https://github.com/vladimiracunadev-create/rootcause-macos-inspector">macOS Inspector</a> · launchd, Gatekeeper, SIP, XProtect y TCC</li>
+          <li><a href="https://github.com/vladimiracunadev-create/rootcause-server">Server</a> · superficie expuesta y la red que rodea al servidor</li>
+          <li><a href="https://github.com/vladimiracunadev-create/rootcause-mobile-inspector">Mobile Inspector</a> · Android e iOS, permisos y stalkerware</li>
+          <li><a href="https://github.com/vladimiracunadev-create/rootcause-web-inspector">Web Inspector</a> · cookies, extensiones y superficie del navegador</li>
+          <li><a href="https://github.com/vladimiracunadev-create/rootcause-qr-inspector">QR Inspector</a> · códigos QR y de barras</li>
+          <li><a href="https://github.com/vladimiracunadev-create/rootcause-bitcoin-defense">Bitcoin Defense</a> · UTXO watch-only y procedencia de claves</li>
+          <li><a href="https://github.com/vladimiracunadev-create/rootcause-blockchain-security">Blockchain Security</a> · transacciones y reconciliación</li>
+          <li><strong>Linux Inspector</strong> · presión de recursos de la estación, con cobertura declarada</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          RootCause Linux Inspector · v0.1.0 · Apache-2.0 · hecho por
+          <a href="https://github.com/vladimiracunadev-create">Vladimir Acuña</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
