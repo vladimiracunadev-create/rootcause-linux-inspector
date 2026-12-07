@@ -9,8 +9,13 @@ Nada todavía. Las prioridades están en [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## [0.1.0] — 2026-12-07
 
-Entrega inicial. **Alfa:** la validación en equipos físicos sigue abierta en
-[`docs/VALIDACION.md`](docs/VALIDACION.md).
+Entrega inicial, publicada como **prerelease**. **Alfa:** la validación en
+equipos físicos sigue abierta en [`docs/VALIDACION.md`](docs/VALIDACION.md).
+
+Artefactos verificados sobre los archivos ya publicados: checksums de los tres,
+ZIP ejecutándose en un directorio limpio con su suite de pruebas dentro, wheel
+instalado en un entorno limpio sin arrastrar dependencias, códigos de salida
+`0`/`1`/`2` y exportación que rechaza la sobrescritura.
 
 ### Añadido
 

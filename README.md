@@ -24,6 +24,9 @@
 [![Telemetría](https://img.shields.io/badge/telemetr%C3%ADa%20a%20terceros-cero-success.svg)](docs/POLITICA_DE_PRIVACIDAD_LOCAL.md)
 [![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](CHANGELOG.md)
 [![Estado](https://img.shields.io/badge/estado-alfa%20%C2%B7%20validaci%C3%B3n%20f%C3%ADsica%20pendiente-orange.svg)](docs/VALIDACION.md)
+[![Release](https://img.shields.io/badge/release-v0.1.0%20prerelease-blue.svg)](https://github.com/vladimiracunadev-create/rootcause-linux-inspector/releases/tag/v0.1.0)
+
+⬇️ **[Descargar v0.1.0 →](https://github.com/vladimiracunadev-create/rootcause-linux-inspector/releases/tag/v0.1.0)** (prerelease · ZIP, wheel y sdist con SHA-256)
 
 📘 **[Manual de usuario →](docs/MANUAL_USUARIO.md)**
 · 🖥️ **[Referencia de la CLI →](docs/CLI.md)**
@@ -72,6 +75,13 @@ Como comando del sistema, para el usuario actual:
 pipx install .                       # o: make install
 rootcause-linux-inspector status
 rootcause-linux-inspector --help
+```
+
+O desde el release, sin clonar:
+
+```sh
+pipx install rootcause_linux_inspector-0.1.0-py3-none-any.whl
+sha256sum -c SHA256SUMS.txt          # verifica antes de instalar
 ```
 
 > Requisitos, Tk por distribución, Crostini y desinstalación →
